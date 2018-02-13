@@ -1,6 +1,6 @@
 Welcome to the Secretless wiki!
 
-* SecretlessOnMac
-* SecretlessOnJenkins
-* ConfigurationReference
+* [Running on your Mac](./RunningOnMac)
+* [SecretlessOnJenkins](./RunningOnJenkins)
+* [ConfigurationReference(./ConfigurationReference)
 

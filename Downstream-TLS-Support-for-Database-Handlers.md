@@ -36,7 +36,7 @@ Note that throughout the handshake a sequenceID is maintained which is increment
 
 ### Implementation
 
-support for "ssl-mode" = (
+Support for "ssl-mode" = (
   DISABLED
   PREFFERED
   REQUIRED
@@ -61,7 +61,7 @@ https://www.postgresql.org/docs/9.3/protocol-flow.html
 
 ### Implementation
 
-support for "sslmode" = (
+Support for "sslmode" = (
   disable
   allow
   prefer

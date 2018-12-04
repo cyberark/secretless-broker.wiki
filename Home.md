@@ -6,7 +6,3 @@ Welcome to the Secretless wiki!
 * [Running on Jenkins](./Running-on-Jenkins)
 * [Configuration Reference](./Configuration-Reference)
 
-# Help for Secretless Developers
-
-* [Design Docs](./Design-Docs)
-

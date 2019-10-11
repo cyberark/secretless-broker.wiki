@@ -98,9 +98,10 @@ Ensure that you have a readable and valid configuration in one of these paths:
   ```
 
 #### Known Causes
+The configuration you've provided to Secretless is in an unexpected format.
 
 #### Resolution
-Ensure that you have a valid configuration in the provided path that was passed to secretless broker (`-f <path>` parameter). Log output should indicate what location the broker is trying to read.
+Ensure that you have a valid configuration in the provided path that was passed to Secretless Broker (`-f <path>` parameter). Log output should indicate what location the broker is trying to read.
 
 
 ## File Configuration Manager Problems
@@ -127,6 +128,8 @@ Ensure that you have a valid configuration in the provided path that was passed 
   ```
 
 #### Known Causes
+Your configuration file is missing, is located at an unexpected path, or is unreadable by the Secretless process. Alternatively, you may have
+intended to provide an alternate file location or configuration source, but did not specify to the Secretless process using command line flags.
 
 #### Resolution
 Ensure that you have a readable and valid configuration in the provided path that was passed to secretless broker (`-f <path>` parameter). Log output should indicate what location the broker is trying to read.
@@ -164,6 +167,7 @@ Ensure that you have a readable and valid configuration in the provided path tha
   ```
 
 #### Known Causes
+Your configuration CRD is not accessible to Secretless or is not avaiilable under the expected name.
 
 #### Resolution
 - Ensure that you have a Secretless CRD defined and accessible in the same namespace as the Secretless broker (kubectl get crd configurations.secretless.io).
@@ -204,6 +208,7 @@ Note: Secretless broker will wait until a readable configuration matching the ex
   ```
 
 #### Known Causes
+The configuration you've provided to Secretless is in an unexpected format.
 
 #### Resolution
 Ensure that the custom resource (CR)definition provided to Secretless broker is a valid configuration. You can use `kubectl get configurations.secretless.io <name> --output=yaml` to see what the current CR looks like to ensure validity.
@@ -245,6 +250,8 @@ Ensure that the custom resource (CR)definition provided to Secretless broker is 
   ```
 
 #### Known Causes
+Secretless is unable to configure itself to listen on a socket in its configuration because that socket is
+already in use by some other process.
 
 #### Resolution
 Ensure that the noted socket file or port is not in use already by another program
@@ -283,6 +290,7 @@ Ensure that the noted socket file or port is not in use already by another progr
   ```
 
 #### Known Causes
+Secretless attempted to open the socket specified in its configuration, but was unable to.
 
 #### Resolution
 - Ensure that the user has sufficient permissions to create files (if using socket files) and permissions to open ports (if using TCP ports). You must have root privileges on \*nix platforms to open ports lower than 1024.
@@ -344,6 +352,7 @@ Ensure that the noted socket file or port is not in use already by another progr
   ```
 
 #### Known Causes
+The target service is unreachable at the expected location.
 
 #### Resolution
 - Ensure that `host` and `port` fields in Secretless configuration point to a reachable server by connecting directly to it
@@ -396,6 +405,7 @@ Ensure that the noted socket file or port is not in use already by another progr
   ```
 
 #### Known Causes
+Generally you see an error like this if you attempt to open the client to Secretless connection without disabling SSL.
 
 #### Resolution
 PG connections to Secretless from the client _must_ have `sslmode` set to disabled (e.g. `psql "host=pg-host port=5555 sslmode=disable dbname=postgres"`). Ensure that `sslmode` is set to connect in this manner.
@@ -449,9 +459,11 @@ PG connections to Secretless from the client _must_ have `sslmode` set to disabl
   ```
 
 #### Known Causes
+These errors can occur when the PostgreSQL server is unreachable at the configured host/port or when its configuration
+is incompatible with the configuration you provided the client and/or Secretless.
 
 #### Resolution
-- Ensure that the backend details for PG in Secretless configuration match the connection details for your database.
+- Ensure that the backend details for PG in the Secretless configuration match the connection details for your database.
 - Attempt to connect directly to your database using the credentials to ensure that the backend is working properly.
 
 
@@ -503,6 +515,7 @@ PG connections to Secretless from the client _must_ have `sslmode` set to disabl
   ```
 
 #### Known Causes
+This error can occur when you have provided Secretless with invalid credentials for the service in the configuration.
 
 #### Resolution
 - Ensure that authentication details for your connection to Secretless in the configuration are valid.
@@ -551,6 +564,7 @@ PG connections to Secretless from the client _must_ have `sslmode` set to disabl
   ```
 
 #### Known Causes
+You are using a version of PostgreSQL that is not currently supported by Secretless.
 
 #### Resolution
 Ensure that your backend is a supported version of Postgres by Secretless
@@ -572,6 +586,7 @@ Ensure that your backend is a supported version of Postgres by Secretless
   ```
 
 #### Known Causes
+You have not provided a valid port to Secretless.
 
 #### Resolution
 Ensure that the address provided in the Secretless configuration is of the form `host:port` where `port` is nonempty and valid for the PostgreSQL server
@@ -619,6 +634,7 @@ Ensure that the address provided in the Secretless configuration is of the form 
   ```
 
 #### Known Causes
+Generally you see an error like this if you attempt to open the client to Secretless connection without disabling SSL.
 
 #### Resolution
 MySQL connections to Secretless from the client must have ssl-mode set to disabled (e.g. `mysql --ssl-mode=DISABLED ...`). Ensure that ssl-mode is set to connect in this manner.
@@ -667,6 +683,8 @@ MySQL connections to Secretless from the client must have ssl-mode set to disabl
   ```
 
 #### Known Causes
+These errors can occur when the MySQL server is unreachable at the configured host/port or when its configuration
+is incompatible with the configuration you provided the client and/or Secretless.
 
 #### Resolution
 - Ensure that the backend details for MySQL in Secretless configuration match the connection details for your database.
@@ -717,6 +735,7 @@ MySQL connections to Secretless from the client must have ssl-mode set to disabl
   ```
 
 #### Known Causes
+This error can occur when you have provided Secretless with invalid credentials for the service in the configuration.
 
 #### Resolution
 - Ensure that authentication details for your connection to Secretless in the configuration are valid.
@@ -767,6 +786,7 @@ MySQL connections to Secretless from the client must have ssl-mode set to disabl
   ```
 
 #### Known Causes
+You are using a version of MySQL that is not currently supported by Secretless.
 
 #### Resolution
 Ensure that your backend is a supported version of MySQL by Secretless
@@ -823,6 +843,7 @@ Ensure that your backend is a supported version of MySQL by Secretless
   ```
 
 #### Known Causes
+You have not provided a valid port to Secretless.
 
 #### Resolution
 Ensure that `port` is provided in the Secretless configuration and is nonempty and valid for the MySQL server
@@ -886,6 +907,7 @@ Ensure that `port` is provided in the Secretless configuration and is nonempty a
   ```
 
 #### Known Causes
+You have failed to provide Secretless with a valid configuration to enable it to connect to the Conjur server.
 
 #### Resolution
 Ensure that you have all the required details needed for Conjur-based credential retrieval
@@ -937,6 +959,7 @@ Ensure that you have all the required details needed for Conjur-based credential
   ```
 
 #### Known Causes
+You have provided an invalid address for the Conjur server and/or the Conjur server is currently unreachable by Secretless.
 
 #### Resolution
 - Ensure that the Conjur server is configured properly.
@@ -989,6 +1012,8 @@ Ensure that you have all the required details needed for Conjur-based credential
   ```
 
 #### Known Causes
+The Conjur variable referenced in the Secretless configuration does not exist, or the Secretless configuration
+refers to a variable with Secretless is not entitled to access.
 
 #### Resolution
 - Ensure that Conjur has the specified variable ID stored.
@@ -1042,6 +1067,7 @@ Ensure that you have all the required details needed for Conjur-based credential
   ```
 
 #### Known Causes
+Secretless does not have permissions to read the Conjur variable specified in its configuration.
 
 #### Resolution
 - Ensure that the user specified for Conjur has the appropriate permissions on the requested variable ID.
@@ -1109,6 +1135,7 @@ Ensure that you have all the required details needed for Conjur-based credential
   ```
 
 #### Known Causes
+You have provided an invalid address for the Conjur server and/or the Conjur server is currently unreachable by Secretless.
 
 #### Resolution
 - Ensure that `CONJUR_APPLIANCE_URL` and `CONJUR_AUTHN_URL` are valid in Secretless sidecar configuration.
@@ -1176,6 +1203,7 @@ Ensure that you have all the required details needed for Conjur-based credential
   ```
 
 #### Known Causes
+The Conjur Kubernetes authenticator configuration provided to Secretless may be invalid.
 
 #### Resolution
 - Ensure that the authenticator `authn-k8s/<id>` is enabled on Conjur.
@@ -1275,6 +1303,7 @@ Ensure that you have all the required details needed for Conjur-based credential
   ```
 
 #### Known Causes
+The Conjur SSL certificate provided to Secretless is invalid for the Conjur server it is attempting to access.
 
 #### Resolution
 - Ensure that the SSL certificate for Conjur matches exactly the one in `CONJUR_SSL_CERTIFICATE` or `CONJUR_CERT_FILE` env variable.
@@ -1327,6 +1356,7 @@ Ensure that you have all the required details needed for Conjur-based credential
   ```
 
 #### Known Causes
+The specified Kubernetes secret ID is in an invalid format, and cannot be parsed by Secretless.
 
 #### Resolution
 Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
@@ -1373,6 +1403,7 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
   ```
 
 #### Known Causes
+Secretless is unable to communicate with the Kubernetes API to access the specified Kubernetes secret value.
 
 #### Resolution
 - Ensure that Secretless can access the Kubernetes server
@@ -1424,6 +1455,7 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
   ```
 
 #### Known Causes
+The secret you referenced in the Secretless configuration either does not exist, or Secretless does not have access to it.
 
 #### Resolution
 - Ensure that the wanted Kubernetes secret and its identifier match the specified configuration in Secretless configuration.
@@ -1476,6 +1508,7 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'mysql#password' from provider 'kubernetes' failed: could not find field 'password' in Kubernetes secret 'mysql'
   ```
 #### Known Causes
+You have provided a reference to a Kubernetes secret key in the Secretless configuration that cannot be found by Secretless.
 
 #### Resolution
 - Ensure that the wanted Kubernetes secret and its identifier match the specified configuration in Secretless configuration.

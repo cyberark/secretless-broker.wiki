@@ -1,4 +1,4 @@
-# TOC
+# Table of Contents
 - [Configuration Problems](#troubleshooting-configuration-problems)
   - [General Configuration Problems](#general-configuration-problems)
   - [File Configuration Manager Problems](#file-configuration-manager-problems)
@@ -11,13 +11,20 @@
   - [Conjur Provider Problems](#conjur-provider-problems)
   - [Kubernetes Secrets Provider Problems](#kubernetes-secrets-provider-problems)
 
+# Introduction
+In each of the troubleshooting scenarios below, we describe the symptoms of the problem, the known causes, and
+strategies for resolution. Diagnosing the problem often requires looking at the client logs or at the Secretless
+logs. If you are running Secretless in a container, you access the logs the same way you access any container logs -
+by running `docker logs [container ID]` if you are running locally, or using `kubectl logs` if you are running in
+a Kubernetes-based environment.
+
 # Troubleshooting Configuration Problems
 
 ## General Configuration Problems
 
 ### Using a Secretless version that doesn't support v2 config
-##### Symptoms
-- You see an error in your Secretless logs that looks something like this
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
    ```
    2019/07/01 12:42:28 Trying to load configuration file: /etc/secretless/secretless.yml
    2019/07/01 12:42:28 Failed to initialize configuration manager 'configfile': Unable to parse configuration: 'yaml: unmarshal errors:
@@ -25,14 +32,14 @@
      line 3: field services not found in type config.Config'
    ```
 
-##### Known Causes
+#### Known Causes
 If you are using a v2 config file with an older version of Secretless, you will see an error and Secretless will be unable to start with your config.
 
-##### Resolution
+#### Resolution
 You can update your deployment to use a version of Secretless with version greater than or equal to v0.8.0 and redeploy your application.
 
 ### Configuration not specified and no configuration file found in expected locations
-##### Symptoms
+#### Symptoms
 -  In the Secretless logs, you can see that it attempts to find the configuration file
    but is unsuccessful, and the process dies on `Failed to initialize configuration manager`
    ```
@@ -57,11 +64,11 @@ You can update your deployment to use a version of Secretless with version great
    2019/05/28 12:38:48 Failed to initialize configuration manager 'configfile': ERROR: Unable to locate any working configuration files
    ```
 
-##### Known Causes
+#### Known Causes
 No configuration file was provided in an expected location accessible to the Secretless
 process, and no alternative configuration mechanism was specified.
 
-##### Resolution
+#### Resolution
 Ensure that you have a readable and valid configuration in one of these paths:
 - `./secretless.yml`
 - `$HOME/.secretless.yml`
@@ -69,8 +76,8 @@ Ensure that you have a readable and valid configuration in one of these paths:
 
 
 ### Configuration data in wrong format
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/28 12:41:01 Secretless starting up...
   2019/05/28 12:41:01 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -90,17 +97,17 @@ Ensure that you have a readable and valid configuration in one of these paths:
   line 1: cannot unmarshal !!seq into config.Config'
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that you have a valid configuration in the provided path that was passed to secretless broker (`-f <path>` parameter). Log output should indicate what location the broker is trying to read.
 
 
 ## File Configuration Manager Problems
 
 ###  Configuration specified but file not found
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/28 12:40:44 Secretless starting up...
   2019/05/28 12:40:44 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -119,17 +126,17 @@ Ensure that you have a valid configuration in the provided path that was passed 
   2019/05/28 12:40:44 Failed to initialize configuration manager 'configfile': Error reading config file 'notthere.yml': 'open notthere.yml: no such file or directory'
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that you have a readable and valid configuration in the provided path that was passed to secretless broker (`-f <path>` parameter). Log output should indicate what location the broker is trying to read.
 
 
 ## Kubernetes Configuration CRD Problems
 
 ### Missing custom resource (CR)
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/28 12:41:50 Secretless starting up...
   2019/05/28 12:41:50 Loading internal plugins...
@@ -156,9 +163,9 @@ Ensure that you have a readable and valid configuration in the provided path tha
   2019/05/28 12:41:50 Waiting for valid configuration to be provided...
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that you have a Secretless CRD defined and accessible in the same namespace as the Secretless broker (kubectl get crd configurations.secretless.io).
 - Ensure that the name provided as the custom resource (CR) name matches the one defined in Kubernetes.
 
@@ -166,8 +173,8 @@ Note: Secretless broker will wait until a readable configuration matching the ex
 
 
 ### Custom resource (CR) configuration is not valid
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/28 12:43:29 Secretless starting up...
   2019/05/28 12:43:29 Loading internal plugins...
@@ -196,9 +203,9 @@ Note: Secretless broker will wait until a readable configuration matching the ex
   2019/05/28 12:43:29 k8s/crd: WARN: New CRD could not be turned into a config.Config!
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that the custom resource (CR)definition provided to Secretless broker is a valid configuration. You can use `kubectl get configurations.secretless.io <name> --output=yaml` to see what the current CR looks like to ensure validity.
 
 # Troubleshooting Connector Problems
@@ -206,8 +213,8 @@ Ensure that the custom resource (CR)definition provided to Secretless broker is 
 ## General Connector Problems
 
 ### Socket/port in use
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/28 20:59:57 Secretless starting up...
   2019/05/28 20:59:57 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -237,15 +244,15 @@ Ensure that the custom resource (CR)definition provided to Secretless broker is 
   exit status 1
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that the noted socket file or port is not in use already by another program
 
 
 ### Unable to open socket/port
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/28 16:06:10 Secretless starting up...
   2019/05/28 16:06:10 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -275,16 +282,16 @@ Ensure that the noted socket file or port is not in use already by another progr
   2019/05/28 16:06:10 listen tcp 0.0.0.0:1: bind: permission denied
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the user has sufficient permissions to create files (if using socket files) and permissions to open ports (if using TCP ports). You must have root privileges on \*nix platforms to open ports lower than 1024.
 - Ensure that listening address and port combinations are valid in the configuration
 
 
 ### Unreachable backend server
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 12:32:45 Secretless starting up...
   2019/05/29 12:32:45 Loading internal plugins...
@@ -336,9 +343,9 @@ Ensure that the noted socket file or port is not in use already by another progr
   ERROR: MySQL Error 2000 (HY000): #HY000dial tcp 127.0.0.1:5433: connect: connection refused
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that `host` and `port` fields in Secretless configuration point to a reachable server by connecting directly to it
 - Ensure that Secretless outgoing connections are not blocked
 
@@ -346,8 +353,8 @@ Ensure that the noted socket file or port is not in use already by another progr
 ## PostgreSQL Connector Problems
 
 ### Bad/incompatible PostgreSQL client settings
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 12:16:46 Secretless starting up...
   2019/05/29 12:16:46 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -388,15 +395,15 @@ Ensure that the noted socket file or port is not in use already by another progr
   psql: FATAL:  SSL not supported
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 PG connections to Secretless from the client _must_ have `sslmode` set to disabled (e.g. `psql "host=pg-host port=5555 sslmode=disable dbname=postgres"`). Ensure that `sslmode` is set to connect in this manner.
 
 
 ### Incompatible PostgreSQL server settings
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 12:46:58 Secretless starting up...                                                                                                                                                                                 
   2019/05/29 12:46:58 Loading internal plugins...
@@ -441,16 +448,16 @@ PG connections to Secretless from the client _must_ have `sslmode` set to disabl
   psql: FATAL:  the backend does not allow SSL connections
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the backend details for PG in Secretless configuration match the connection details for your database.
 - Attempt to connect directly to your database using the credentials to ensure that the backend is working properly.
 
 
 ### Bad PostgreSQL authentication details
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 12:53:25 Secretless starting up...
   2019/05/29 12:53:25 Loading internal plugins...
@@ -495,16 +502,16 @@ PG connections to Secretless from the client _must_ have `sslmode` set to disabl
   psql: FATAL:  Expected 82 message type, got 69
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that authentication details for your connection to Secretless in the configuration are valid.
 - Attempt to connect directly to the database using those connection details to ensure that they are correct.
 
 
 ### Unsupported PostgreSQL version
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 13:00:00 Secretless starting up...
   2019/05/29 13:00:00 Loading internal plugins...
@@ -543,37 +550,38 @@ PG connections to Secretless from the client _must_ have `sslmode` set to disabl
   psql: FATAL:  EOF 
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that your backend is a supported version of Postgres by Secretless
 
 
 ### Missing or Invalid Port for PostgreSQL
-##### Symptoms
-- Port not provided in configuration (eg `address` is just `HOST`) leads to client error:
+#### Symptoms
+- Your client displays an error because the port is not provided in the configuration:
   ```
   $ psql "host=localhost port=5432 sslmode=disable dbname=my_db"
   psql: FATAL:  dial tcp: address HOST: missing port in address
   ```
 
-- Invalid port provided in configuration (eg `address` is `HOST:INVALID_PORT`) - client hangs as Secretless tries to connect and eventually times out
+- Your client hangs as Secretless tries to connect. It eventually times out and displays
+  an error because an invalid port was provided in the configuration:
   ```
   $ psql "host=localhost port=5432 sslmode=disable dbname=my_db"
   psql: FATAL:  dial tcp HOST:INVALID_PORT: connect: operation timed out
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that the address provided in the Secretless configuration is of the form `host:port` where `port` is nonempty and valid for the PostgreSQL server
 
 
 ## MySQL Connector Problems
 
 ### Bad/incompatible MySQL client settings
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 14:06:49 Secretless starting up...
   2019/05/29 14:06:49 Loading internal plugins...
@@ -610,15 +618,15 @@ Ensure that the address provided in the Secretless configuration is of the form 
   ERROR: MySQL Error 2026 (HY000): SSL connection error: SSL is required but the server doesn't support it
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 MySQL connections to Secretless from the client must have ssl-mode set to disabled (e.g. `mysql --ssl-mode=DISABLED ...`). Ensure that ssl-mode is set to connect in this manner.
 
 
 ### Incompatible MySQL server settings
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 14:11:04 Secretless starting up...
   2019/05/29 14:11:04 Loading internal plugins...
@@ -658,16 +666,16 @@ MySQL connections to Secretless from the client must have ssl-mode set to disabl
   ERROR: MySQL Error 2000 (HY000): x509: certificate signed by unknown authority
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the backend details for MySQL in Secretless configuration match the connection details for your database.
 - Attempt to connect directly to your database using the credentials to ensure that the backend is working properly.
 
 
 ### Bad MySQL authentication details
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 14:13:32 Secretless starting up...
   2019/05/29 14:13:32 Loading internal plugins...
@@ -708,16 +716,16 @@ MySQL connections to Secretless from the client must have ssl-mode set to disabl
   ERROR: MySQL Error 2000 (HY000): Malformed packet
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that authentication details for your connection to Secretless in the configuration are valid.
 - Attempt to connect directly to the database using those connection details to ensure that they are correct.
 
 
 ### Unsupported MySQL version
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 14:16:45 Secretless starting up...
   2019/05/29 14:16:45 Loading internal plugins...
@@ -758,15 +766,15 @@ MySQL connections to Secretless from the client must have ssl-mode set to disabl
   ERROR: MySQL Error 2000 (HY000): #HY000EOF
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that your backend is a supported version of MySQL by Secretless
 
 
 ### Missing or Invalid Port for MySQL
-##### Symptoms
-- Port not provided in configuration (eg `host` set to `HOST` but `port` not provided)
+#### Symptoms
+- You see an error in your Secretless logs because the port was not provided that looks something like:
   ```
   2019/06/04 10:49:02 Secretless starting up...
   2019/06/04 10:49:02 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -797,14 +805,16 @@ Ensure that your backend is a supported version of MySQL by Secretless
   2019/06/04 10:49:02 mysql listener 'mysql' listening at: 127.0.0.1:3306
   2019/06/04 10:49:02 Listener 'mysql' is invalid : HandlerConfigs: (0: must have credential 'port'.).
   ```
-- Port credential provided in configuration, but set to empty value (eg `host` set to `HOST` but `port` left empty) leads to client error (since Secretless attempts to connect to port 0):
+- Your client returns an error because though the `port` credential was provided in the configuration,
+  it was set to an empty value (eg `host` set to `HOST` but `port` left empty). Secretless attempts to connect to port 0:
   ```
   $ mysqlsh -h localhost -P 3306 -D my_db
   Creating a Session to 'myuser@localhost:3306/my_db'
   Enter password:
   ERROR: 2000 (HY000): #HY000dial tcp HOST:0: connect: can't assign requested address
   ```
-- Port credential provided in configuration, but set to invalid value (eg `host` set to `HOST` and `port` set to `INVALID_PORT` - client hangs as Secretless tries to connect and eventually times out:
+- Your client hangs as Secretless tries to connect and eventually times out with an error, because Secretless was provided
+  with an invalid port in its configuration:
   ```
   $ mysql -h localhost -P 3306 -D my_db
   Creating a Session to 'myuser@localhost:3306/my_db'
@@ -812,9 +822,9 @@ Ensure that your backend is a supported version of MySQL by Secretless
   ERROR: 2000 (HY000): #HY000dial tcp HOST:INVALID_PORT: connect: operation timed out
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that `port` is provided in the Secretless configuration and is nonempty and valid for the MySQL server
 
 
@@ -823,8 +833,8 @@ Ensure that `port` is provided in the Secretless configuration and is nonempty a
 ## Conjur Provider Problems
 
 ### Conjur provider improperly configured
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 14:28:33 Secretless starting up...
   2019/05/29 14:28:33 Loading internal plugins...
@@ -875,15 +885,15 @@ Ensure that `port` is provided in the Secretless configuration and is nonempty a
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'simple/basic/variable' from provider 'conjur' failed: Post https://localhost/authn/myorg/admin/authenticate: x509: certificate signed by unknown authority
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that you have all the required details needed for Conjur-based credential retrieval
 
 
 ### Conjur server is unreachable
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 14:36:45 Secretless starting up...
   2019/05/29 14:36:45 Loading internal plugins...
@@ -926,16 +936,16 @@ Ensure that you have all the required details needed for Conjur-based credential
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'simple/basic/variable' from provider 'conjur' failed: Post https://nopelocalhost/authn/myorg/admin/authenticate: dial tcp: lookup nopelocalhost: no such host
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the Conjur server is configured properly.
 - Ensure that `CONJUR_APPLIANCE_URL` is set to the correct and accessible server destination.
 
 
 ### Specified Conjur variable not found
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 14:53:25 Secretless starting up...
   2019/05/29 14:53:25 Loading internal plugins...
@@ -978,16 +988,16 @@ Ensure that you have all the required details needed for Conjur-based credential
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'simple/basic/variables' from provider 'conjur' failed: 404 Not Found. Variable 'simple/basic/variables' not found in account 'myorg'.
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that Conjur has the specified variable ID stored.
 - Ensure that the API key can retrieve the specified variable ID
 
 
 ### Insufficient permissions to read specified Conjur variable
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/29 15:01:41 Secretless starting up...
   2019/05/29 15:01:41 Loading internal plugins...
@@ -1031,16 +1041,16 @@ Ensure that you have all the required details needed for Conjur-based credential
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'simple/basic/variables' from provider 'conjur' failed: 404 Not Found. Variable 'simple/basic/variables' not found in account 'myorg'.
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the user specified for Conjur has the appropriate permissions on the requested variable ID.
 - Connect directly to Conjur with specified credentials to ensure that your backend configuration is correct.
 
 
 ### Conjur Kubernetes authenticator configured with unreachable Conjur endpoint
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/30 16:06:00 Secretless starting up...
   2019/05/30 16:06:00 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -1098,16 +1108,16 @@ Ensure that you have all the required details needed for Conjur-based credential
   2019/05/30 16:08:23 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur: Post http://nopehttps//conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert: dial tcp: lookup nopehttps on 10.7.240.10:53: no such host
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that `CONJUR_APPLIANCE_URL` and `CONJUR_AUTHN_URL` are valid in Secretless sidecar configuration.
 - Ensure that there is network connectivity between sidecar containers and Conjur
 
 
 ### Conjur Kubernetes authenticator configured with invalid authentication details
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/30 16:16:38 Secretless starting up...
   2019/05/30 16:16:38 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -1165,17 +1175,17 @@ Ensure that you have all the required details needed for Conjur-based credential
   2019/05/30 16:18:56 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur:
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the authenticator `authn-k8s/<id>` is enabled on Conjur.
 - Ensure that the host is defined as one that can log in through this authenticator.
 - Ensure that `CONJUR_AUTHN_LOGIN` and `CONJUR_ACCOUNT` variables for Secretless match expected values in Conjur.
 
 
 ### Conjur Kubernetes authenticator configured with bad/invalid Conjur SSL certificate
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/30 16:34:39 Secretless starting up...
   2019/05/30 16:34:39 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
@@ -1264,9 +1274,9 @@ Ensure that you have all the required details needed for Conjur-based credential
   2019/05/30 16:30:33 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: At least one of CONJUR_SSL_CERTIFICATE and CONJUR_CERT_FILE must be provided
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the SSL certificate for Conjur matches exactly the one in `CONJUR_SSL_CERTIFICATE` or `CONJUR_CERT_FILE` env variable.
 - Ensure that if there are load balancers in front of the follower that you use the balancer's SSL certificate as the one to use in Secretless configuration
 
@@ -1274,8 +1284,8 @@ Ensure that you have all the required details needed for Conjur-based credential
 ## Kubernetes Secrets Provider Problems
 
 ### Invalid Kubernetes secret ID format
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/30 10:04:27 Secretless starting up...
   2019/05/30 10:04:27 Loading internal plugins...
@@ -1316,15 +1326,15 @@ Ensure that you have all the required details needed for Conjur-based credential
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'kube-password' from provider 'kubernetes' failed: Kubernetes secret id must contain secret name and field name in the format secretName#fieldName, received 'kube-password'
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
 
 
 ### Kubernetes API server unreachable
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/30 10:12:24 Secretless starting up...
   2019/05/30 10:12:24 Loading internal plugins...
@@ -1362,16 +1372,16 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'mysql#password' from provider 'kubernetes' failed: Get https://192.168.99.100:8443/api/v1/namespaces/default/secrets/mysql: dial tcp 192.168.99.100:8443: i/o timeout
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that Secretless can access the Kubernetes server
 - Connect to Kubernetes over kubectl to ensure that you have the provider works
 
 
 ### Specified Kubernetes secret not found
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/30 10:17:28 Secretless starting up...
   2019/05/30 10:17:28 Loading internal plugins...
@@ -1413,9 +1423,9 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'mysql#password' from provider 'kubernetes' failed: could not find Kubernetes secret from 'mysql#password'
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the wanted Kubernetes secret and its identifier match the specified configuration in Secretless configuration.
 - Ensure that Secretless has enough permissions to list and read the specified secret.
 - Ensure that Secretless is trying to read the secret from the correct namespace.
@@ -1423,8 +1433,8 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
 
 
 ### Kubernetes secret does not contain the expected key
-##### Symptoms
--
+#### Symptoms
+- You see an error in your Secretless logs that looks something like:
   ```
   2019/05/30 10:25:43 Secretless starting up...
   2019/05/30 10:25:43 Loading internal plugins...
@@ -1465,9 +1475,9 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
   ```
   ERROR: MySQL Error 2000 (HY000): #HY000ERROR: Resolving variable 'mysql#password' from provider 'kubernetes' failed: could not find field 'password' in Kubernetes secret 'mysql'
   ```
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution
 - Ensure that the wanted Kubernetes secret and its identifier match the specified configuration in Secretless configuration.
 - Connect to Kubernetes over `kubectl` to ensure that the secret has the appropriate key id and a value assigned.
 
@@ -1478,12 +1488,12 @@ Ensure that the kubernetes is specified in the `<secret_id>#<key>` format
 Please copy/paste the template below if you are adding a new troubleshooting scenario to this wiki.
 
 ### Title
-##### Symptoms
+#### Symptoms
 -
   ```
 
   ```
 
-##### Known Causes
+#### Known Causes
 
-##### Resolution
+#### Resolution

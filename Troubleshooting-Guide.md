@@ -1,3 +1,5 @@
+**Note:** devs work to maintain the following pages with up-to-date content as much as possible. If you are a Secretless user, your best bet for current info is to read the [Secretless docs](https://docs.secretless.io). The content below may be up-to-date with the code on master, or it may be lagging slightly behind. The documentation will always have up-to-date content for the latest stable release.
+
 # Table of Contents
 - [Configuration Problems](#troubleshooting-configuration-problems)
   - [General Configuration Problems](#general-configuration-problems)

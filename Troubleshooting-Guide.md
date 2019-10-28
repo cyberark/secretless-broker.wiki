@@ -208,8 +208,9 @@ Ensure that the custom resource (CR)definition provided to Secretless broker is 
   2019/10/25 19:42:48 [INFO]  Waiting for new configuration...
   2019/10/25 19:42:48 [DEBUG] Got new configuration
   2019/10/25 19:42:48 Registering reload signal listeners...
-  2019/10/25 19:42:48 [PANIC] unable to start services using collection of plugins (ssh,ssh-agent,pg,mysql,aws,basic_auth,conjur): my_service_name: unable to find service connector "my_service_connector".
-  panic: [PANIC] unable to start services using collection of plugins (ssh,ssh-agent,pg,mysql,aws,basic_auth,conjur): example_tcp: unable to find service connector "my_service_connector".
+  2019/10/25 19:42:48 [INFO]  Validating services against available plugins: ssh,ssh-agent,pg,mysql,aws,basic_auth,conjur
+  2019/10/25 19:42:48 Failed to start services: services validation failed: my_service_name: missing service connector "my_service_connector".
+  2019/10/25 19:42:48 Registering reload signal listeners...
   ```
 
 #### Known Causes

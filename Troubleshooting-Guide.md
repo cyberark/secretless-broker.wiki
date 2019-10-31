@@ -543,46 +543,21 @@ Ensure that `port` is provided in the Secretless configuration and is nonempty a
 #### Symptoms
 - You see an error in your Secretless logs that looks something like:
   ```
-  2019/05/29 14:28:33 Secretless starting up...
-  2019/05/29 14:28:33 Loading internal plugins...
-  2019/05/29 14:28:33 - ConfigurationManagers: [k8s/crd configfile]
-  2019/05/29 14:28:33 - ConnectionManagers: []
-  2019/05/29 14:28:33 - Providers: [literal vault aws conjur env file keychain kubernetes]
-  2019/05/29 14:28:33 - Handlers: [pg ssh sshagent http/aws http/basic_auth http/conjur mysql]
-  2019/05/29 14:28:33 - Listeners: [ssh ssh-agent http mysql pg]
-  2019/05/29 14:28:33 Completed loading internal plugins.
-  2019/05/29 14:28:33 Loading external library plugins...
-  2019/05/29 14:28:33 open /usr/local/lib/secretless: no such file or directory
-  2019/05/29 14:28:33 Registering shutdown signal listeners...
-  2019/05/29 14:28:33 Initializing configuration manager 'configfile'...
-  2019/05/29 14:28:33 Trying to load ./secretless.yml...
-  2019/05/29 14:28:33 Configuration file ./secretless.yml loaded
-  2019/05/29 14:28:33 Configuration manager 'configfile' initialized (configSpec: '?watch=true').
-  2019/05/29 14:28:33 Configuration manager 'configfile' provided new configuration...
-  2019/05/29 14:28:33 Reloading...
-  2019/05/29 14:28:33 Initializing connection managers...
-  2019/05/29 14:28:33 Initialization of plugins done.
-  2019/05/29 14:28:33 Initializing the proxy...
-  2019/05/29 14:28:33 Initializing health check on :5335...
-  2019/05/29 14:28:33 ----------------------------
-  2019/05/29 14:28:33 Attaching filesystem notifier onto ./secretless.yml
-  2019/05/29 14:28:33 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/29 14:28:33 Starting all listeners and handlers...
-  2019/05/29 14:28:33 Registering reload signal listeners...
-  2019/05/29 14:28:33 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 14:28:33 Shutting down 'mysql' listener...
-  2019/05/29 14:28:33 Shutting down listener's handlers...
-  2019/05/29 14:28:33 Starting all listeners and handlers...
-  2019/05/29 14:28:33 WARN: Failed to accept incoming mysql connection: %!(EXTRA *net.OpError=accept tcp [::]:3307: use of closed network connection)
-  2019/05/29 14:28:33 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 14:28:34 Instantiating provider 'literal'
-  2019/05/29 14:28:34 Instantiating provider 'conjur'
-  2019/05/29 14:28:34 ERROR: Provider 'conjur' could not be used! ERROR: Unable to construct a Conjur provider client from the available credentials # Program exit
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 15:06:34 Instantiating provider 'conjur'
+  2019/10/30 15:06:34 ERROR: Provider 'conjur' could not be used! ERROR: Unable to construct a Conjur provider client from the available credentials # Program exit
   ```
   or
   ```
   ...
-  2019/05/29 14:35:14 ERROR: Resolving variable 'simple/basic/variable' from provider 'conjur' failed: Post https://localhost/authn/myorg/admin/authenticate: x509: certificate signed by unknown authority
+  2019/10/30 15:06:34 ERROR: Resolving variable 'simple/basic/variable' from provider 'conjur' failed: Post https://localhost/authn/myorg/admin/authenticate: x509: certificate signed by unknown authority
   ```
 - Sample client log output messages
   ```
@@ -603,41 +578,17 @@ Ensure that you have all the required details needed for Conjur-based credential
 #### Symptoms
 - You see an error in your Secretless logs that looks something like:
   ```
-  2019/05/29 14:36:45 Secretless starting up...
-  2019/05/29 14:36:45 Loading internal plugins...
-  2019/05/29 14:36:45 - ConfigurationManagers: [k8s/crd configfile]
-  2019/05/29 14:36:45 - ConnectionManagers: []
-  2019/05/29 14:36:45 - Providers: [kubernetes literal vault aws conjur env file keychain]
-  2019/05/29 14:36:45 - Handlers: [http/basic_auth http/conjur mysql pg ssh sshagent http/aws]
-  2019/05/29 14:36:45 - Listeners: [ssh-agent http mysql pg ssh]
-  2019/05/29 14:36:45 Completed loading internal plugins.
-  2019/05/29 14:36:45 Loading external library plugins...
-  2019/05/29 14:36:45 open /usr/local/lib/secretless: no such file or directory
-  2019/05/29 14:36:45 Registering shutdown signal listeners...
-  2019/05/29 14:36:45 Initializing configuration manager 'configfile'...
-  2019/05/29 14:36:45 Trying to load ./secretless.yml...
-  2019/05/29 14:36:45 Configuration file ./secretless.yml loaded
-  2019/05/29 14:36:45 Configuration manager 'configfile' initialized (configSpec: '?watch=true').
-  2019/05/29 14:36:45 Initializing connection managers...
-  2019/05/29 14:36:45 Initialization of plugins done.
-  2019/05/29 14:36:45 Initializing the proxy...
-  2019/05/29 14:36:45 Configuration manager 'configfile' provided new configuration...
-  2019/05/29 14:36:45 Reloading...
-  2019/05/29 14:36:45 ----------------------------
-  2019/05/29 14:36:45 Initializing health check on :5335...
-  2019/05/29 14:36:45 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/29 14:36:45 Starting all listeners and handlers...
-  2019/05/29 14:36:45 Attaching filesystem notifier onto ./secretless.yml
-  2019/05/29 14:36:45 Registering reload signal listeners...
-  2019/05/29 14:36:45 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 14:36:45 Shutting down 'mysql' listener...
-  2019/05/29 14:36:45 Shutting down listener's handlers...
-  2019/05/29 14:36:45 Starting all listeners and handlers...
-  2019/05/29 14:36:45 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 14:36:47 Instantiating provider 'literal'
-  2019/05/29 14:36:47 Instantiating provider 'conjur'
-  2019/05/29 14:36:47 Info: Conjur provider using API key-based authentication
-  2019/05/29 14:36:47 ERROR: Resolving variable 'simple/basic/variable' from provider 'conjur' failed: Post https://nopelocalhost/authn/myorg/admin/authenticate: dial tcp: lookup nopelocalhost: no such host
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 15:06:47 Instantiating provider 'conjur'
+  2019/10/30 15:06:47 Info: Conjur provider using API key-based authentication
+  2019/10/30 15:06:47 ERROR: Resolving variable 'simple/basic/variable' from provider 'conjur' failed: Post https://nopelocalhost/authn/myorg/admin/authenticate: dial tcp: lookup nopelocalhost: no such host
   ```
 - Sample client log output messages
   ```
@@ -656,41 +607,17 @@ You have provided an invalid address for the Conjur server and/or the Conjur ser
 #### Symptoms
 - You see an error in your Secretless logs that looks something like:
   ```
-  2019/05/29 14:53:25 Secretless starting up...
-  2019/05/29 14:53:25 Loading internal plugins...
-  2019/05/29 14:53:25 - ConfigurationManagers: [configfile k8s/crd]
-  2019/05/29 14:53:25 - ConnectionManagers: []
-  2019/05/29 14:53:25 - Providers: [literal vault aws conjur env file keychain kubernetes]
-  2019/05/29 14:53:25 - Handlers: [ssh sshagent http/aws http/basic_auth http/conjur mysql pg]
-  2019/05/29 14:53:25 - Listeners: [http mysql pg ssh ssh-agent]
-  2019/05/29 14:53:25 Completed loading internal plugins.
-  2019/05/29 14:53:25 Loading external library plugins...
-  2019/05/29 14:53:25 open /usr/local/lib/secretless: no such file or directory
-  2019/05/29 14:53:25 Registering shutdown signal listeners...
-  2019/05/29 14:53:25 Initializing configuration manager 'configfile'...
-  2019/05/29 14:53:25 Trying to load ./secretless.yml...
-  2019/05/29 14:53:25 Configuration file ./secretless.yml loaded
-  2019/05/29 14:53:25 Configuration manager 'configfile' initialized (configSpec: '?watch=true').
-  2019/05/29 14:53:25 Configuration manager 'configfile' provided new configuration...
-  2019/05/29 14:53:25 Reloading...
-  2019/05/29 14:53:25 Initializing connection managers...
-  2019/05/29 14:53:25 Initialization of plugins done.
-  2019/05/29 14:53:25 Initializing the proxy...
-  2019/05/29 14:53:25 Initializing health check on :5335...
-  2019/05/29 14:53:25 ----------------------------
-  2019/05/29 14:53:25 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/29 14:53:25 Starting all listeners and handlers...
-  2019/05/29 14:53:25 Attaching filesystem notifier onto ./secretless.yml
-  2019/05/29 14:53:25 Registering reload signal listeners...
-  2019/05/29 14:53:25 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 14:53:25 Shutting down 'mysql' listener...
-  2019/05/29 14:53:25 Shutting down listener's handlers...
-  2019/05/29 14:53:25 Starting all listeners and handlers...
-  2019/05/29 14:53:25 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 14:53:29 Instantiating provider 'literal'
-  2019/05/29 14:53:29 Instantiating provider 'conjur'
-  2019/05/29 14:53:29 Info: Conjur provider using API key-based authentication
-  2019/05/29 14:53:29 ERROR: Resolving variable 'simple/basic/variables' from provider 'conjur' failed: 404 Not Found. Variable 'simple/basic/variables' not found in account 'myorg'
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 15:06:29 Instantiating provider 'conjur'
+  2019/10/30 15:06:29 Info: Conjur provider using API key-based authentication
+  2019/10/30 15:06:29 ERROR: Resolving variable 'simple/basic/variables' from provider 'conjur' failed: 404 Not Found. Variable 'simple/basic/variables' not found in account 'myorg'
   ```
 - Sample client log output messages
   ```
@@ -710,42 +637,17 @@ refers to a variable with Secretless is not entitled to access.
 #### Symptoms
 - You see an error in your Secretless logs that looks something like:
   ```
-  2019/05/29 15:01:41 Secretless starting up...
-  2019/05/29 15:01:41 Loading internal plugins...
-  2019/05/29 15:01:41 - ConfigurationManagers: [configfile k8s/crd]
-  2019/05/29 15:01:41 - ConnectionManagers: []
-  2019/05/29 15:01:41 - Providers: [env file keychain kubernetes literal vault aws conjur]
-  2019/05/29 15:01:41 - Handlers: [ssh sshagent http/aws http/basic_auth http/conjur mysql pg]
-  2019/05/29 15:01:41 - Listeners: [ssh-agent http mysql pg ssh]
-  2019/05/29 15:01:41 Completed loading internal plugins.
-  2019/05/29 15:01:41 Loading external library plugins...
-  2019/05/29 15:01:41 open /usr/local/lib/secretless: no such file or directory
-  2019/05/29 15:01:41 Registering shutdown signal listeners...
-  2019/05/29 15:01:41 Initializing configuration manager 'configfile'...
-  2019/05/29 15:01:41 Trying to load ./secretless.yml...
-  2019/05/29 15:01:41 Configuration file ./secretless.yml loaded
-  2019/05/29 15:01:41 Configuration manager 'configfile' initialized (configSpec: '?watch=true').
-  2019/05/29 15:01:41 Initializing connection managers...
-  2019/05/29 15:01:41 Initialization of plugins done.
-  2019/05/29 15:01:41 Initializing the proxy...
-  2019/05/29 15:01:41 Initializing health check on :5335...
-  2019/05/29 15:01:41 Configuration manager 'configfile' provided new configuration...
-  2019/05/29 15:01:41 Reloading...
-  2019/05/29 15:01:41 ----------------------------
-  2019/05/29 15:01:41 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/29 15:01:41 Starting all listeners and handlers...
-  2019/05/29 15:01:41 Attaching filesystem notifier onto ./secretless.yml
-  2019/05/29 15:01:41 Registering reload signal listeners...
-  2019/05/29 15:01:41 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 15:01:41 Shutting down 'mysql' listener...
-  2019/05/29 15:01:41 Shutting down listener's handlers...
-  2019/05/29 15:01:41 Starting all listeners and handlers...
-  2019/05/29 15:01:41 WARN: Failed to accept incoming mysql connection: %!(EXTRA *net.OpError=accept tcp [::]:3307: use of closed network connection)
-  2019/05/29 15:01:41 mysql listener 'mysql_listener' listening at: [::]:3307
-  2019/05/29 15:01:44 Instantiating provider 'literal'
-  2019/05/29 15:01:44 Instantiating provider 'conjur'
-  2019/05/29 15:01:44 Info: Conjur provider using API key-based authentication
-  2019/05/29 15:01:44 ERROR: Resolving variable 'simple/basic/variables' from provider 'conjur' failed: 404 Not Found. Variable 'simple/basic/variables' not found in account 'myorg'.
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 15:06:44 Instantiating provider 'conjur'
+  2019/10/30 15:06:44 Info: Conjur provider using API key-based authentication
+  2019/10/30 15:06:44 ERROR: Resolving variable 'simple/basic/variables' from provider 'conjur' failed: 404 Not Found. Variable 'simple/basic/variables' not found in account 'myorg'.
   ```
 - Sample client log output messages
   ```
@@ -764,60 +666,41 @@ Secretless does not have permissions to read the Conjur variable specified in it
 #### Symptoms
 - You see an error in your Secretless logs that looks something like:
   ```
-  2019/05/30 16:06:00 Secretless starting up...
-  2019/05/30 16:06:00 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
-  2019/05/30 16:06:00 Loading internal plugins...
-  2019/05/30 16:06:00 - ConfigurationManagers: [configfile k8s/crd]
-  2019/05/30 16:06:00 - ConnectionManagers: []
-  2019/05/30 16:06:00 - Providers: [keychain kubernetes literal vault aws conjur env file]
-  2019/05/30 16:06:00 - Handlers: [sshagent http/aws http/basic_auth http/conjur mysql pg ssh]
-  2019/05/30 16:06:00 - Listeners: [mysql pg ssh ssh-agent http]
-  2019/05/30 16:06:00 Completed loading internal plugins.
-  2019/05/30 16:06:00 Loading external library plugins...
-  2019/05/30 16:06:00 Registering shutdown signal listeners...
-  2019/05/30 16:06:00 Initializing configuration manager 'configfile'...
-  2019/05/30 16:06:00 Trying to load configuration file: /etc/secretless/secretless.yml
-  2019/05/30 16:06:00 Configuration manager 'configfile' initialized (configSpec: '/etc/secretless/secretless.yml').
-  2019/05/30 16:06:00 Initializing connection managers...
-  2019/05/30 16:06:00 Initialization of plugins done.
-  2019/05/30 16:06:00 Initializing the proxy...
-  2019/05/30 16:06:00 Initializing health check on :5335...
-  2019/05/30 16:06:00 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/30 16:06:00 Waiting for valid configuration to be provided...
-  2019/05/30 16:06:00 Configuration manager 'configfile' provided new configuration...
-  2019/05/30 16:06:00 Reloading...
-  2019/05/30 16:06:00 ----------------------------
-  2019/05/30 16:06:00 Registering reload signal listeners...
-  2019/05/30 16:06:00 Starting all listeners and handlers...
-  2019/05/30 16:06:00 pg listener 'test-app-pg-listener' listening at: [::]:5432
-  2019/05/30 16:06:00 mysql listener 'test-app-mysql-listener' listening at: [::]:3306
-  2019/05/30 16:06:14 Instantiating provider 'conjur'
-  2019/05/30 16:06:14 Info: Conjur provider using Kubernetes authenticator-based authentication
-  2019/05/30 16:06:14 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:06:14 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:06:16 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:06:16 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:06:21 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:06:21 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:06:26 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:06:26 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:06:42 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:06:42 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:06:55 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:06:55 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:07:17 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:07:17 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:07:36 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:07:36 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:07:43 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:07:43 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:07:53 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:07:53 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:08:13 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:08:13 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:08:23 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:08:23 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:08:23 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur: Post http://nopehttps//conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert: dial tcp: lookup nopehttps on 10.7.240.10:53: no such host
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 15:06:14 Instantiating provider 'conjur'
+  2019/10/30 15:06:14 Info: Conjur provider using Kubernetes authenticator-based authentication
+  2019/10/30 15:06:14 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:06:14 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:06:16 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:06:16 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:06:21 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:06:21 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:06:26 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:06:26 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:06:42 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:06:42 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:06:55 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:06:55 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:17 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:07:17 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:36 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:07:36 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:43 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:07:43 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:53 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:07:53 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:13 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:08:13 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:23 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 15:08:23 making login request to http://nopehttps://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:23 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur: Post http://nopehttps//conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert: dial tcp: lookup nopehttps on 10.7.240.10:53: no such host
   ```
 
 #### Known Causes
@@ -832,60 +715,41 @@ You have provided an invalid address for the Conjur server and/or the Conjur ser
 #### Symptoms
 - You see an error in your Secretless logs that looks something like:
   ```
-  2019/05/30 16:16:38 Secretless starting up...
-  2019/05/30 16:16:38 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
-  2019/05/30 16:16:38 Loading internal plugins...
-  2019/05/30 16:16:38 - ConfigurationManagers: [k8s/crd configfile]
-  2019/05/30 16:16:38 - ConnectionManagers: []
-  2019/05/30 16:16:38 - Providers: [aws conjur env file keychain kubernetes literal vault]
-  2019/05/30 16:16:38 - Handlers: [http/basic_auth http/conjur mysql pg ssh sshagent http/aws]
-  2019/05/30 16:16:38 - Listeners: [mysql pg ssh ssh-agent http]
-  2019/05/30 16:16:38 Completed loading internal plugins.
-  2019/05/30 16:16:38 Loading external library plugins...
-  2019/05/30 16:16:38 Registering shutdown signal listeners...
-  2019/05/30 16:16:38 Initializing configuration manager 'configfile'...
-  2019/05/30 16:16:38 Trying to load configuration file: /etc/secretless/secretless.yml
-  2019/05/30 16:16:38 Configuration manager 'configfile' initialized (configSpec: '/etc/secretless/secretless.yml').
-  2019/05/30 16:16:38 Initializing connection managers...
-  2019/05/30 16:16:38 Initialization of plugins done.
-  2019/05/30 16:16:38 Initializing the proxy...
-  2019/05/30 16:16:38 Initializing health check on :5335...
-  2019/05/30 16:16:38 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/30 16:16:38 Waiting for valid configuration to be provided...
-  2019/05/30 16:16:38 Configuration manager 'configfile' provided new configuration...
-  2019/05/30 16:16:38 Reloading...
-  2019/05/30 16:16:38 ----------------------------
-  2019/05/30 16:16:38 Registering reload signal listeners...
-  2019/05/30 16:16:38 Starting all listeners and handlers...
-  2019/05/30 16:16:38 pg listener 'test-app-pg-listener' listening at: [::]:5432
-  2019/05/30 16:16:38 mysql listener 'test-app-mysql-listener' listening at: [::]:3306
-  2019/05/30 16:16:49 Instantiating provider 'conjur'
-  2019/05/30 16:16:49 Info: Conjur provider using Kubernetes authenticator-based authentication
-  2019/05/30 16:16:49 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:16:49 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:16:50 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:16:50 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:16:54 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:16:54 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:17:03 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:17:03 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:17:19 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:17:19 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:17:36 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:17:36 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:17:56 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:17:56 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:18:05 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:18:05 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:18:16 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:18:16 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:18:25 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:18:25 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:18:45 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:18:45 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:18:56 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
-  2019/05/30 16:18:56 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:18:56 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur:
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 15:06:49 Instantiating provider 'conjur'
+  2019/10/30 15:06:49 Info: Conjur provider using Kubernetes authenticator-based authentication
+  2019/10/30 15:06:49 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:06:49 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:06:50 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:06:50 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:06:54 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:06:54 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:03 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:07:03 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:19 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:07:19 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:36 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:07:36 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:07:56 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:07:56 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:05 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:08:05 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:16 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:08:16 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:25 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:08:25 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:45 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:08:45 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:56 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretlessnope.
+  2019/10/30 15:08:56 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 15:08:56 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur:
   ```
 
 #### Known Causes
@@ -901,91 +765,53 @@ The Conjur Kubernetes authenticator configuration provided to Secretless may be 
 #### Symptoms
 - You see an error in your Secretless logs that looks something like:
   ```
-  2019/05/30 16:34:39 Secretless starting up...
-  2019/05/30 16:34:39 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
-  2019/05/30 16:34:39 Loading internal plugins...
-  2019/05/30 16:34:39 - ConfigurationManagers: [configfile k8s/crd]
-  2019/05/30 16:34:39 - ConnectionManagers: []
-  2019/05/30 16:34:39 - Providers: [file keychain kubernetes literal vault aws conjur env]
-  2019/05/30 16:34:39 - Handlers: [pg ssh sshagent http/aws http/basic_auth http/conjur mysql]
-  2019/05/30 16:34:39 - Listeners: [http mysql pg ssh ssh-agent]
-  2019/05/30 16:34:39 Completed loading internal plugins.
-  2019/05/30 16:34:39 Loading external library plugins...
-  2019/05/30 16:34:39 Registering shutdown signal listeners...
-  2019/05/30 16:34:39 Initializing configuration manager 'configfile'...
-  2019/05/30 16:34:39 Trying to load configuration file: /etc/secretless/secretless.yml
-  2019/05/30 16:34:39 Configuration manager 'configfile' initialized (configSpec: '/etc/secretless/secretless.yml').
-  2019/05/30 16:34:39 Initializing connection managers...
-  2019/05/30 16:34:39 Initialization of plugins done.
-  2019/05/30 16:34:39 Initializing the proxy...
-  2019/05/30 16:34:39 Initializing health check on :5335...
-  2019/05/30 16:34:39 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/30 16:34:39 Waiting for valid configuration to be provided...
-  2019/05/30 16:34:39 Configuration manager 'configfile' provided new configuration...
-  2019/05/30 16:34:39 Reloading...
-  2019/05/30 16:34:39 ----------------------------
-  2019/05/30 16:34:39 Registering reload signal listeners...
-  2019/05/30 16:34:39 Starting all listeners and handlers...
-  2019/05/30 16:34:39 pg listener 'test-app-pg-listener' listening at: [::]:5432
-  2019/05/30 16:34:39 mysql listener 'test-app-mysql-listener' listening at: [::]:3306
-  2019/05/30 16:34:45 Instantiating provider 'conjur'
-  2019/05/30 16:34:45 Info: Conjur provider using Kubernetes authenticator-based authentication
-  2019/05/30 16:34:45 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:34:45 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:34:48 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:34:48 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:34:52 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:34:52 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:35:04 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:35:04 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:35:13 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:35:13 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:35:35 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:35:35 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:35:48 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:35:48 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:36:02 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:36:02 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:36:21 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:36:21 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:36:37 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:36:37 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:36:56 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
-  2019/05/30 16:36:56 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
-  2019/05/30 16:36:56 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur: Post https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert: x509: certificate signed by unknown authority
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 16:34:45 Instantiating provider 'conjur'
+  2019/10/30 16:34:45 Info: Conjur provider using Kubernetes authenticator-based authentication
+  2019/10/30 16:34:45 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:34:45 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:34:48 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:34:48 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:34:52 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:34:52 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:35:04 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:35:04 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:35:13 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:35:13 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:35:35 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:35:35 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:35:48 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:35:48 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:36:02 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:36:02 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:36:21 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:36:21 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:36:37 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:36:37 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:36:56 logging in as host/conjur/authn-k8s/dev/apps/sgnn7-demo/service_account/test-app-secretless.
+  2019/10/30 16:36:56 making login request to https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert
+  2019/10/30 16:36:56 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: Error: Conjur provider unable to log in to Conjur: Post https://conjur-follower.conjur-0xx9.svc.cluster.local/api/authn-k8s/dev/inject_client_cert: x509: certificate signed by unknown authority
   ```
   or
   ```
-  2019/05/30 16:30:27 Secretless starting up...
-  2019/05/30 16:30:27 WARN: Config file and config manager specified - forcing 'configfile' configuration manager!
-  2019/05/30 16:30:27 Loading internal plugins...
-  2019/05/30 16:30:27 - ConfigurationManagers: [k8s/crd configfile]
-  2019/05/30 16:30:27 - ConnectionManagers: []
-  2019/05/30 16:30:27 - Providers: [vault aws conjur env file keychain kubernetes literal]
-  2019/05/30 16:30:27 - Handlers: [pg ssh sshagent http/aws http/basic_auth http/conjur mysql]
-  2019/05/30 16:30:27 - Listeners: [ssh ssh-agent http mysql pg]
-  2019/05/30 16:30:27 Completed loading internal plugins.
-  2019/05/30 16:30:27 Loading external library plugins...
-  2019/05/30 16:30:27 Registering shutdown signal listeners...
-  2019/05/30 16:30:27 Initializing configuration manager 'configfile'...
-  2019/05/30 16:30:27 Trying to load configuration file: /etc/secretless/secretless.yml
-  2019/05/30 16:30:27 Configuration manager 'configfile' initialized (configSpec: '/etc/secretless/secretless.yml').
-  2019/05/30 16:30:27 Initializing connection managers...
-  2019/05/30 16:30:27 Initialization of plugins done.
-  2019/05/30 16:30:27 Initializing the proxy...
-  2019/05/30 16:30:27 Initializing health check on :5335...
-  2019/05/30 16:30:27 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
-  2019/05/30 16:30:27 Waiting for valid configuration to be provided...
-  2019/05/30 16:30:27 Configuration manager 'configfile' provided new configuration...
-  2019/05/30 16:30:27 Reloading...
-  2019/05/30 16:30:27 ----------------------------
-  2019/05/30 16:30:27 Registering reload signal listeners...
-  2019/05/30 16:30:27 Starting all listeners and handlers...
-  2019/05/30 16:30:27 pg listener 'test-app-pg-listener' listening at: [::]:5432
-  2019/05/30 16:30:27 mysql listener 'test-app-mysql-listener' listening at: [::]:3306
-  2019/05/30 16:30:33 Instantiating provider 'conjur'
-  2019/05/30 16:30:33 Info: Conjur provider using Kubernetes authenticator-based authentication
-  2019/05/30 16:30:33 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: At least one of CONJUR_SSL_CERTIFICATE and CONJUR_CERT_FILE must be provided
+  2019/10/30 15:06:22 Secretless v1.2.0-906f9eb starting up...
+  2019/10/30 15:06:22 Initializing health check on :5335...
+  2019/10/30 15:06:22 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2019/10/30 15:06:22 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2019/10/30 15:06:22 Trying to load configuration file: /secretless.yml
+  2019/10/30 15:06:22 Attaching filesystem notifier onto /secretless.yml
+  2019/10/30 15:06:22 Registering reload signal listeners...
+  2019/10/30 15:06:27 Instantiating provider 'literal'
+  2019/10/30 15:06:33 Instantiating provider 'conjur'
+  2019/10/30 15:06:33 Info: Conjur provider using Kubernetes authenticator-based authentication
+  2019/10/30 15:06:33 ERROR: Provider 'conjur' could not be used! ERROR: Conjur provider could not retrieve access token using the authenticator client: At least one of CONJUR_SSL_CERTIFICATE and CONJUR_CERT_FILE must be provided
   ```
 
 #### Known Causes

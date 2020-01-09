@@ -108,6 +108,38 @@ intended to provide an alternate file location or configuration source, but did 
 #### Resolution
 Ensure that you have a readable and valid configuration in the provided path that was passed to secretless broker (`-f <path>` parameter). Log output should indicate what location the broker is trying to read.
 
+###  Invalid configuration supplied for an earlier version of Secretless
+#### Symptoms
+- On startup, Secretless hangs before starting any connectors. The Secretless logs
+  look something like:
+  ```
+  2020/01/09 13:42:54 Secretless v1.4.1 starting up...
+  2020/01/09 13:42:54 Initializing health check on :5335...
+  2020/01/09 13:42:54 Initialization of health check done. You can access the endpoint at `/live` and `/ready`.
+  2020/01/09 13:42:54 [WARN]  Plugin hashes were not provided - tampering will not be detectable!
+  2020/01/09 13:42:54 Trying to load configuration file: /secretless.yml
+  2020/01/09 13:42:54 Registering reload signal listeners...
+  ```
+  and there are no log lines that look like
+  ```
+  2020/01/09 13:54:19 [WARN]  Starting HTTP listener on 0.0.0.0:8080...
+  ```
+
+  You may also have trouble if you attempt to open a new connection.
+
+#### Known Causes
+Your configuration is invalid, and you are using a version of Secretless that
+supports v2 config pre-v1.4.2.
+
+#### Resolution
+Review your configuration to ensure it is valid. Upgrade Secretless to v1.4.2+.
+If you attempt to rerun Secretless using v1.4.2+ and your invalid configuration,
+you will see a fatal error that explains what is wrong with your configuration.
+For example, you may see something like this:
+```
+2020/01/09 13:54:19 [ERROR] Fatal error in 'HTTP Proxy on tcp://0.0.0.0:8080': unable to create HTTP proxy service on 'tcp://0.0.0.0:8080': 'authenticateURLsMatching' key has incorrect type, must be a string or list of strings
+```
+
 
 ## Kubernetes Configuration CRD Problems
 
@@ -203,11 +235,11 @@ Secretless is unable to find a service connector in the collection of internal a
 - Ensure the symbol `PluginInfo` is present, else you'll also see a log of the form:
   ```
   2019/10/25 20:06:59 [ERROR] my_service_connector: plugin: symbol PluginInfo not found in plugin plugin/*
-  ``` 
+  ```
 - Ensure the symbol `GetXXXPlugin` is present, else you'll also see a log of the form:
   ```
   2019/10/25 20:14:19 [ERROR] my_service_connector: plugin: symbol GetXXXPlugin not found in plugin plugin/*
-  ``` 
+  ```
 
 ### Socket/port in use
 #### Symptoms

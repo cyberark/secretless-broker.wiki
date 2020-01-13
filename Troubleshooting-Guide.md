@@ -652,13 +652,7 @@ This error can occur when you have provided Secretless with invalid credentials 
 - Ensure that authentication details for your connection to Secretless in the configuration are valid.
 - Attempt to connect directly to the database using those connection details to ensure that they are correct.
 
-#### Known Causes
-You are using a version of MsSQL that is not currently supported by Secretless.
-
-#### Resolution
-Ensure that your backend is a supported version of MsSQL by Secretless
-
-### Missing or Invalid Port for MsSQL
+### Invalid Port for MsSQL
 #### Symptoms
 
 - You see an error in your Secretless logs that looks something like:

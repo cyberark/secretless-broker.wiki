@@ -1099,13 +1099,12 @@ You have provided a reference to a Kubernetes secret key in the Secretless confi
 # Template for Adding New Troubleshooting Scenarios
 Please copy/paste the template below if you are adding a new troubleshooting scenario to this wiki.
 
+```
 ### Title
 #### Symptoms
 -
-  ```
-
-  ```
 
 #### Known Causes
 
 #### Resolution
+```

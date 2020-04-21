@@ -692,8 +692,7 @@ Ensure that `port` is provided in the Secretless configuration is valid for the 
   2020/04/21 17:34:45 [ERROR] mssql: Failed on handle connection: failed on connect: TLS Handshake failed: x509: certificate is valid for <HostName>, not <Given HostName>
   Received a stop signal
 ```
-- Your client hangs as Secretless tries to connect and eventually times out with an error, because Secretless was provided
-  with an invalid port in its configuration:
+- Your client hangs as Secretless tries to connect and eventually times out with an error, because Secretless was provided with incorrect SSL settings and cannot complete the connection with encryption:
   ```
   sqlcmd -S "localhost,2223" -U "x" -P "x" -Q "SELECT 1+1"
   Sqlcmd: Error: Microsoft ODBC Driver 17 for SQL Server : Login timeout expired.
@@ -723,8 +722,7 @@ Ensure that `port` is provided in the Secretless configuration is valid for the 
 [00] 2020/04/21 17:43:58 [ERROR] mssql: Failed on handle connection: failed on connect: Unable to open tcp connection with host 'mssql:1433': dial tcp Y.Y.Y.Y:1433: i/o timeout
 
 ```
-- Your client hangs as Secretless tries to connect and eventually times out with an error, because Secretless was provided
-  with an invalid port in its configuration:
+- Your client hangs as Secretless tries to connect and eventually times out with an error, because Secretless was provided with incorrect SSL settings and cannot complete the connection without encryption:
   ```
   sqlcmd -S "localhost,2223" -U "x" -P "x" -Q "SELECT 1+1"
   Sqlcmd: Error: Microsoft ODBC Driver 17 for SQL Server : Login timeout expired.
@@ -735,7 +733,7 @@ Ensure that `port` is provided in the Secretless configuration is valid for the 
 Your server has been configured to require encryption, but your secretless configuration is requesting to disable TLS.
 
 #### Resolution
-Ensure that `sslmode` is set to allow encryption, using `require`, `verify-ca` or `verify-full`, and providing any corresponding certificate information.
+Ensure that `sslmode` is set to allow encryption, using `require`, `verify-ca` or `verify-full`, and providing any corresponding certificates information
 
 # Troubleshooting Credential Provider Problems
 

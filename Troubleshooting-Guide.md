@@ -22,6 +22,8 @@ logs. If you are running Secretless in a container, you access the logs the same
 by running `docker logs [container ID]` if you are running locally, or using `kubectl logs` if you are running in
 a Kubernetes-based environment.
 
+**NOTE** It is expected that you will not be running Secretless in debug mode for production. In the Symptoms section for any given troubleshooting scenario you might see logs with the prefix `[DEBUG]`. Such logs can only be made available by running Secretless in debug mode.
+
 # Troubleshooting Configuration Problems
 
 ## General Configuration Problems
